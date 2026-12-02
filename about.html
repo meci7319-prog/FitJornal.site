@@ -320,8 +320,8 @@
           </div>
         </div>
       </section>
-      <!-- ================= بخش اخبار و رویدادها ================= -->
-      <section class="w-full py-space-xl bg-surface-container-lowest">
+      <!-- ================= بخش اخبار و رویدادها (اسلایدشو) ================= -->
+      <section class="w-full py-space-xl bg-surface-container-lowest overflow-hidden">
         <div class="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
           
           <div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-sm">
@@ -329,71 +329,104 @@
               <span class="text-primary font-label-md text-label-md uppercase tracking-wider font-semibold">اخبار و رویدادها</span>
               <h2 class="font-headline-lg text-headline-lg text-on-surface">آخرین اتفاقات نشریه چفت</h2>
             </div>
+            <!-- دکمه‌های کنترل اسلایدر -->
+            <div class="flex items-center gap-2">
+              <button onclick="prevSlide()" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-colors">
+                <span class="material-symbols-outlined">chevron_right</span>
+              </button>
+              <button onclick="nextSlide()" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-colors">
+                <span class="material-symbols-outlined">chevron_left</span>
+              </button>
+            </div>
           </div>
 
-          <!-- کانتینر اسلایدر (با قابلیت اسکرول افقی) -->
-          <div class="flex overflow-x-auto gap-space-md pb-space-sm snap-x snap-mandatory" style="scrollbar-width: none; -ms-overflow-style: none;">
-            
-            <!-- کارت خبر ۱ (خبر ایسنا) -->
-            <a href="http://isna.ir/xdXvQD" target="_blank" rel="noopener noreferrer" class="snap-start shrink-0 w-[320px] md:w-[400px] bg-surface-container-low rounded-xl shadow-sm overflow-hidden group hover:shadow-md transition-shadow flex flex-col border border-surface-container-high">
-              <div class="w-full h-48 overflow-hidden bg-surface-container-high relative">
-                <!-- نام عکس خود را جایگزین news-isna.jpg کنید -->
-                <img src="assets/images/news-isna.jpg" alt="گفت‌وگوی ایسنا با اساتید دانشکده مکانیک" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute top-3 right-3 bg-primary text-on-primary text-[11px] px-2 py-1 rounded shadow-md font-bold">گفت‌وگوی اختصاصی ایسنا</div>
-              </div>
-              <div class="p-space-md flex flex-col flex-1">
-                <span class="text-secondary font-label-sm mb-2 flex items-center gap-1">
-                  <span class="material-symbols-outlined text-[14px]">calendar_month</span>
-                  آذر ۱۴۰۵
-                </span>
-                <h3 class="font-title-lg text-title-lg text-on-surface font-bold mb-2 group-hover:text-primary transition-colors leading-relaxed">
-                  فاصله دانشگاه و کارخانه؛ چالشی فراتر از کمبود مهارت عملی
-                </h3>
-                <p class="font-body-md text-secondary line-clamp-3 leading-relaxed">
-                  در گفت‌وگوی اختصاصی ایسنا با اساتید دانشکده مکانیک دانشگاه تبریز، چالش‌های پیوند دانشگاه و صنعت بررسی شد. دکتر شبگرد بر لزوم آشنایی عملی دانشجویان با فرآیندهای تولید تاکید کرد و دکتر مصطفی‌پور به زیرساخت‌های ساخت افزایشی اشاره کرد.
-                </p>
-                <div class="mt-auto pt-3 flex items-center gap-2 text-primary font-label-md">
-                  <span>مشاهده مشروح خبر در ایسنا</span>
-                  <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+          <!-- کانتینر اصلی اسلایدر -->
+          <div class="relative w-full rounded-2xl overflow-hidden shadow-md bg-surface-container-low" id="news-slider-container">
+            <div id="news-slider-track" class="flex transition-transform duration-700 ease-in-out h-[450px] md:h-[350px]">
+              
+              <!-- اسلاید ۱ (خبر ایسنا با اساتید) -->
+              <a href="http://isna.ir/xdXvQD" target="_blank" rel="noopener noreferrer" class="w-full shrink-0 flex flex-col md:flex-row group">
+                <div class="w-full md:w-1/2 h-56 md:h-full overflow-hidden bg-surface-container-high">
+                  <!-- عکس خبر اول (اساتید) -->
+                  <img src="assets/images/news-isna.jpg" alt="گفت‌وگوی ایسنا با اساتید" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 </div>
-              </div>
-            </a>
+                <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
+                  <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-primary text-on-primary text-[11px] px-3 py-1 rounded-full font-bold">گفت‌وگوی اختصاصی ایسنا</span>
+                    <span class="text-secondary text-xs">آذر ۱۴۰۵</span>
+                  </div>
+                  <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-3 group-hover:text-primary transition-colors leading-relaxed">
+                    فاصله دانشگاه و کارخانه؛ چالشی فراتر از کمبود مهارت عملی
+                  </h3>
+                  <p class="font-body-md text-secondary line-clamp-3 leading-relaxed mb-4">
+                    در گفت‌وگوی اختصاصی ایسنا با اساتید دانشکده مکانیک دانشگاه تبریز، چالش‌های پیوند دانشگاه و صنعت بررسی شد. دکتر شبگرد بر لزوم آشنایی عملی دانشجویان با فرآیندهای تولید تاکید کرد.
+                  </p>
+                  <div class="flex items-center gap-2 text-primary font-bold mt-auto">
+                    <span>مشاهده مشروح خبر</span>
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                  </div>
+                </div>
+              </a>
 
-            <!-- کارت خبر ۲ (نمونه) -->
-            <a href="#" class="snap-start shrink-0 w-[320px] md:w-[400px] bg-surface-container-low rounded-xl shadow-sm overflow-hidden group hover:shadow-md transition-shadow flex flex-col">
-              <div class="w-full h-48 overflow-hidden bg-surface-container-high">
-                <img src="assets/images/news2.jpg" alt="عکس خبر" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              </div>
-              <div class="p-space-md flex flex-col flex-1">
-                <span class="text-secondary font-label-sm mb-2 flex items-center gap-1">
-                  <span class="material-symbols-outlined text-[14px]">calendar_month</span>
-                  [تاریخ خبر]
-                </span>
-                <h3 class="font-title-lg text-title-lg text-on-surface font-bold mb-2 group-hover:text-primary transition-colors">[عنوان خبر دوم]</h3>
-                <p class="font-body-md text-secondary line-clamp-3">[خلاصه کوتاه خبر دوم...]</p>
-              </div>
-            </a>
+              <!-- اسلاید ۲ (خبر مصاحبه محمد ولی‌زاد) -->
+              <a href="http://isna.ir/xdXw6T" target="_blank" rel="noopener noreferrer" class="w-full shrink-0 flex flex-col md:flex-row group">
+                <div class="w-full md:w-1/2 h-56 md:h-full overflow-hidden bg-surface-container-high">
+                  <!-- عکس خبر دوم (محمد ولی‌زاد) -->
+                  <img src="assets/images/news-valizad.jpg" alt="گفت‌وگوی ایسنا با محمد ولی‌زاد" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                </div>
+                <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
+                  <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-primary text-on-primary text-[11px] px-3 py-1 rounded-full font-bold">گفت‌وگوی ایسنا</span>
+                    <span class="text-secondary text-xs">آذر ۱۴۰۵</span>
+                  </div>
+                  <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-3 group-hover:text-primary transition-colors leading-relaxed">
+                    دانش فنی کافی نیست؛ مهندس آینده باید مذاکره و ارتباط با مشتری را بیاموزد!
+                  </h3>
+                  <p class="font-body-md text-secondary line-clamp-3 leading-relaxed mb-4">
+                    محمد ولی‌زاد در گفت‌وگو با ایسنا بر ضرورت پیوند دانش تخصصی با نیازهای واقعی بازار کار تأکید کرد و گفت: «رشته ساخت و تولید فقط طراحی و ساخت قطعه نیست؛ مدیریت و عرضه محصول به مشتری هم بخشی از این حرفه است.»
+                  </p>
+                  <div class="flex items-center gap-2 text-primary font-bold mt-auto">
+                    <span>مشاهده مشروح خبر</span>
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                  </div>
+                </div>
+              </a>
 
-            <!-- کارت خبر ۳ (نمونه) -->
-            <a href="#" class="snap-start shrink-0 w-[320px] md:w-[400px] bg-surface-container-low rounded-xl shadow-sm overflow-hidden group hover:shadow-md transition-shadow flex flex-col">
-              <div class="w-full h-48 overflow-hidden bg-surface-container-high">
-                <img src="assets/images/news3.jpg" alt="عکس خبر" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              </div>
-              <div class="p-space-md flex flex-col flex-1">
-                <span class="text-secondary font-label-sm mb-2 flex items-center gap-1">
-                  <span class="material-symbols-outlined text-[14px]">calendar_month</span>
-                  [تاریخ خبر]
-                </span>
-                <h3 class="font-title-lg text-title-lg text-on-surface font-bold mb-2 group-hover:text-primary transition-colors">[عنوان خبر سوم]</h3>
-                <p class="font-body-md text-secondary line-clamp-3">[خلاصه کوتاه خبر سوم...]</p>
-              </div>
-            </a>
-
+            </div>
           </div>
         </div>
       </section>
-      <!-- ================= پایان بخش اخبار ================= -->
 
+      <!-- اسکریپت اسلایدر خودکار -->
+      <script>
+        let currentSlide = 0;
+        const track = document.getElementById('news-slider-track');
+        const totalSlides = 2;
+
+        function updateSlide() {
+          track.style.transform = `translateX(${currentSlide * 100}%)`;
+        }
+
+        function nextSlide() {
+          currentSlide = (currentSlide + 1) % totalSlides;
+          updateSlide();
+          resetTimer();
+        }
+
+        function prevSlide() {
+          currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+          updateSlide();
+          resetTimer();
+        }
+
+        let slideInterval = setInterval(nextSlide, 5000); // تغییر خودکار هر 5 ثانیه
+
+        function resetTimer() {
+          clearInterval(slideInterval);
+          slideInterval = setInterval(nextSlide, 5000);
+        }
+      </script>
+      <!-- ================= پایان بخش اخبار ================= -->
       <!-- Areas of Specialization -->
       <section class="w-full py-space-xl bg-surface-container-low">
         <div class="max-w-7xl mx-auto px-margin-mobile lg:px-margin">

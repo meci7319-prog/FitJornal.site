@@ -733,5 +733,27 @@
   </button>
 
   <script src="assets/js/main.js"></script>
+  <script>
+    // آدرس Web App خود را که در مرحله قبل گرفتید اینجا قرار دهید
+    const GAS_URL = https://script.google.com/macros/s/AKfycbzSo7FjpAGRf2bQ2r2J-V5oAsHGRLz6JsfzdP9BfaQ/dev; 
+
+    // تابعی برای دریافت اخبار از گوگل شیت
+    async function fetchNews() {
+        try {
+            const response = await fetch(GAS_URL);
+            const newsData = await response.json();
+            
+            // نمایش داده‌ها (مثلاً در کنسول برای تست)
+            console.log("اخبار دریافت شده:", newsData);
+            
+            // در اینجا می‌توانید کدهای ساخت HTML برای نمایش اخبار را اضافه کنید
+        } catch (error) {
+            console.error("خطا در دریافت اخبار:", error);
+        }
+    }
+
+    // اجرای تابع بعد از بارگذاری صفحه
+    document.addEventListener('DOMContentLoaded', fetchNews);
+</script>
 </body>
 </html>

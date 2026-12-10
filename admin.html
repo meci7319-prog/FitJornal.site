@@ -1,1 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>پنل مدیریت چفت</title>
+</head>
+<body>
+    <h2>افزودن خبر جدید</h2>
+    <form id="newsForm">
+        <input type="text" id="title" placeholder="عنوان خبر" required><br><br>
+        <textarea id="content" placeholder="متن خبر" required></textarea><br><br>
+        <input type="text" id="image" placeholder="لینک عکس"><br><br>
+        <input type="text" id="date" placeholder="تاریخ"><br><br>
+        <button type="submit">ذخیره در دیتابیس</button>
+    </form>
 
+    <script>
+        // اینجا URL Web App خود را که در مرحله ۳ کپی کردید، جایگزین کنید
+        const SCRIPT_URL = 'YOUR_WEB_APP_URL_HERE';
+
+        document.getElementById('newsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const data = {
+                title: document.getElementById('title').value,
+                content: document.getElementById('content').value,
+                image: document.getElementById('image').value,
+                date: document.getElementById('date').value
+            };
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if(result.status === 'success') {
+                    alert('خبر با موفقیت ذخیره شد!');
+                    document.getElementById('newsForm').reset();
+                } else {
+                    alert('خطا: ' + result.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+</html>
